@@ -1,0 +1,3 @@
+Pretendard (https://github.com/orioncactus/pretendard)
+Copyright (c) 2021, Kil Hyung-jin. Licensed under the SIL Open Font License, Version 1.1.
+https://openfontlicense.org — 이 폴더의 woff2는 이 페이지에 쓰인 글자만 남긴 서브셋이다.
