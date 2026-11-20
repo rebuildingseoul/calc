@@ -239,7 +239,23 @@ footer .fn{font-size:13px;color:var(--sub);text-align:right}
 
     <div class="field">
       <label for="T">입주까지 남은 기간 <span class="tag req">필수</span></label>
-      <p class="help">단지마다 크게 다릅니다. 조합 안내문과 지금 사업 단계를 보고 직접 넣으세요.</p>
+      <p class="help">단지마다 크게 다릅니다. 조합 안내문과 지금 사업 단계를 보고 직접 넣거나, 단계로 어림해 보세요.</p>
+      <div class="seg" role="group" aria-label="기간 입력 방식" data-for="T">
+        <button type="button" data-mode="direct" aria-pressed="true">직접 입력</button>
+        <button type="button" data-mode="guide" aria-pressed="false">단계로 어림하기</button>
+      </div>
+      <div class="assist hidden" id="T-guide">
+        <div class="q">지금 단계 (재건축 기준)</div>
+        <div class="chips sm" id="T-stage"><button type="button" class="chip" data-i="0" aria-pressed="false">조합설립인가</button><button type="button" class="chip" data-i="1" aria-pressed="false">사업시행인가</button><button type="button" class="chip" data-i="2" aria-pressed="false">관리처분인가</button><button type="button" class="chip" data-i="3" aria-pressed="false">착공</button></div>
+        <div class="q">그 단계를 통과한 때 (연·월)</div>
+        <div class="subrow"><input id="Tym" type="month" min="2000-01" aria-label="단계 통과 연월" style="font:inherit;font-size:17px;font-weight:700;padding:8px 10px;border:1.5px solid #CFC8BC;border-radius:10px;background:#FBFAF7;width:100%"></div>
+        <p class="calcline" id="T-line"></p>
+        <p class="note" id="T-warn" style="color:var(--bad)"></p>
+        <button type="button" class="chip" id="T-apply" disabled style="margin-top:4px">이 값 넣기</button>
+        <p class="basis" style="margin-top:10px"><b>단지마다 차이가 매우 큽니다.</b> 빠른 예: 여의도 대교아파트 조합설립→관리처분 2년 4개월. 느린 예: 방배13구역 2021년 이주 후 2026년까지 미착공. (아시아경제 2026.5.21 · 한국경제 2026.8.10)</p>
+        <p class="basis">구간 평균(서울 재건축): 조합설립인가→사업시행인가 3.4년(한국경제 집코노미 2024.3, 강남3구 66개 조합 평균 3.36년 · 실제 착공한 서울 주택정비형 재개발은 4.9년, 서울시의회 행정사무감사 2026.11) · 사업시행인가→관리처분인가 2.6년(이투데이 2026.9.1, 평균 945일) · 관리처분인가→착공(이주·철거 포함) 3.5년(이투데이 2026.9.1, 서울 500가구 이하 착공 23곳 평균 1,290일) · 착공→입주 4년(⚠ 출처 확인 필요 — 공개 전 교체)</p>
+        <p class="basis">재개발 단지는 재건축 평균이라 더 길 수 있습니다. 조합설립 전 단계(정비구역 지정·추진위)는 편차가 너무 커 평균을 드리지 않습니다.</p>
+      </div>
       <div class="inrow"><input id="T" type="text" inputmode="decimal" autocomplete="off"><span class="unit">년</span></div>
       <div class="err" id="T-err"></div>
     </div>
@@ -262,12 +278,26 @@ footer .fn{font-size:13px;color:var(--sub);text-align:right}
       <p class="help">보유세, 이주 기간 전월세 비용 등 1년치</p>
       <div class="seg" role="group" aria-label="보유 비용 입력 방식" data-for="H">
         <button type="button" data-mode="direct" aria-pressed="true">직접 입력</button>
-        <button type="button" data-mode="rent" aria-pressed="false">이주 기간 월세로 채우기</button>
+        <button type="button" data-mode="help" aria-pressed="false">항목별 도우미</button>
       </div>
-      <div class="assist hidden" id="H-rent">
-        <div class="subrow"><span class="sl">월세</span><input id="Hm" type="text" inputmode="decimal" autocomplete="off"><span class="unit">만 원</span></div>
+      <div class="assist hidden" id="H-help">
+        <div class="q">① 보유세 (건물 있는 동안, 1년치)</div>
+        <div class="subrow"><span class="sl">보유세</span><input id="Ht" type="text" inputmode="decimal" autocomplete="off"><span class="unit">만 원/년</span></div>
+        <p class="basis">이미 가진 사람: 작년 재산세(7·9월) + 종부세(12월) 고지서 합계를 넣으세요(가장 정확). 사려는 사람: <a href="https://www.wetax.go.kr" rel="noopener">위택스</a> 재산세 미리계산·<a href="https://www.hometax.go.kr" rel="noopener">홈택스</a> 종부세 모의계산으로 확인해 넣으세요. 이 계산기는 세액을 직접 추정하지 않습니다. 철거 뒤에는 주택이 아니라 토지로 과세돼 금액이 달라집니다.</p>
+        <div class="q">② 이주 기간 거주비</div>
+        <div class="chips sm" id="H-kind"><button type="button" class="chip" data-v="m" aria-pressed="true">월세</button><button type="button" class="chip" data-v="j" aria-pressed="false">전세</button></div>
+        <div class="subrow" id="H-m-row"><span class="sl">월세</span><input id="Hm" type="text" inputmode="decimal" autocomplete="off"><span class="unit">만 원</span></div>
+        <div id="H-j-rows" class="hidden">
+          <div class="subrow"><span class="sl">전세 보증금</span><input id="Hj" type="text" inputmode="decimal" autocomplete="off"><span class="unit">억 원</span></div>
+          <div class="subrow"><span class="sl">금리</span><input id="Hi" type="text" inputmode="decimal" autocomplete="off"><span class="unit">%</span></div>
+          <p class="basis">금리 기본값은 위에서 고른 연 기회비용입니다. 이주비 대출로 마련한다면 대출금리로 바꾸세요.</p>
+        </div>
+        <div class="q">③ 기간 <span class="pr">가정: 이주·철거 약 1년</span></div>
+        <div class="subrow"><span class="sl">보유세 기간</span><input id="Hp1" type="text" inputmode="decimal" autocomplete="off"><span class="unit">년</span></div>
+        <div class="subrow"><span class="sl">거주비 기간</span><input id="Hp2" type="text" inputmode="decimal" autocomplete="off"><span class="unit">년</span></div>
+        <p class="basis">보유세는 지금~착공, 거주비는 착공 1년 전~입주. ‘단계로 어림하기’로 기간을 넣으면 자동으로 채웁니다.</p>
         <p class="calcline" id="H-line"></p>
-        <p class="basis">보유세(재산세·종부세)는 계산하지 않습니다. 위택스 재산세·홈택스 종부세 모의계산으로 확인해 더하세요.</p>
+        <p class="basis">기간을 평균으로 펴서 계산합니다(시점 차이로 생기는 오차는 작음).</p>
       </div>
       <div class="inrow"><input id="H" type="text" inputmode="decimal" autocomplete="off" placeholder="0"><span class="unit">억 원</span></div>
       <div class="err" id="H-err"></div>
@@ -350,7 +380,8 @@ footer .fn{font-size:13px;color:var(--sub);text-align:right}
       중개보수 — 서울 조례 상한요율: 5천만 미만 0.6%(한도 25만) · 2억 미만 0.5%(한도 80만) · 9억 미만 0.4% · 12억 미만 0.5% · 15억 미만 0.6% · 15억 이상 0.7%, 여기에 부가세 10%<br>
       멸실 전·후는 실제 멸실일로 나눕니다(대법원 2026.1.15. 선고 2025두35177).</p>
       <p><b>분담금 안내문 계산</b><br><code>분담금 = 조합원 분양가 − 종전자산 감정가 × 비례율</code> (음수면 환급)</p>
-      <p><b>월세로 채우기</b><br><code>연 보유 비용 = 월세(만 원) × 12 ÷ 10,000</code></p>
+      <p><b>단계로 어림하기 (기간)</b><br><code>남은 기간 = (지금 구간 평균 − 통과 후 경과) + 이후 구간 평균의 합</code><br>경과는 통과한 달부터 이번 달까지 개월 수 ÷ 12. 지금 구간이 0.5년 미만으로 남으면 0.5년으로 계산합니다.</p>
+      <p><b>항목별 도우미 (연 보유 비용)</b><br><code>연 보유 비용 = (보유세 × 보유세 기간 + 거주비 × 거주비 기간) ÷ 입주까지 기간</code><br>거주비 = 월세 × 12, 또는 전세 보증금 × 금리. 보유세 기간 = 지금~착공, 거주비 기간 = 착공 1년 전~입주(이주·철거 약 1년 가정).</p>
       <p>민감도 표는 연 기회비용 3·4·5%와 기간 (입력값 − 2년)·입력값·(입력값 + 2년)으로 같은 식을 다시 계산한 값입니다. 입력값 − 2년이 1년 미만이면 ‘—’로 비웁니다.</p>
     </div>
   </details>
@@ -525,8 +556,8 @@ footer .fn{font-size:13px;color:var(--sub);text-align:right}
   }
 
   // ===== v1.1 입력 도우미 =====
-  var mode = { c:"direct", D:"direct", H:"direct", S:"direct" };
-  var panels = { c:{auto:"c-auto"}, D:{calc:"D-calc", ex:"D-ex"}, H:{rent:"H-rent"}, S:{sise:"S-sise"} };
+  var mode = { c:"direct", D:"direct", T:"direct", H:"direct", S:"direct" };
+  var panels = { c:{auto:"c-auto"}, D:{calc:"D-calc", ex:"D-ex"}, T:{guide:"T-guide"}, H:{help:"H-help"}, S:{sise:"S-sise"} };
   function r4(x){ return Math.round(x*1e4)/1e4; }
   function eok(x){ return String(r4(x)); }
   function setMode(f, m){
@@ -537,6 +568,8 @@ footer .fn{font-size:13px;color:var(--sub);text-align:right}
     Object.keys(panels[f]).forEach(function(k){ $(panels[f][k]).classList.toggle("hidden", k !== m); });
     if (f === "c" && m === "auto") cAuto();
     if (f === "S" && m === "sise") loadSise();
+    if (f === "H" && m === "help") hHelp();
+    if (f === "T" && m === "guide") tGuide();
   }
   Array.prototype.forEach.call(document.querySelectorAll(".seg[data-for]"), function(seg){
     Array.prototype.forEach.call(seg.querySelectorAll("button"), function(b){
@@ -596,8 +629,8 @@ footer .fn{font-size:13px;color:var(--sub);text-align:right}
     $("D-line").textContent = "권리가액 " + eok(b) + "억 × " + rr + "% = " + eok(right) + "억 → 분담금 " + eok(a) + " − " + eok(right) + " = " + (d >= 0 ? "추가 " + eok(d) : "환급 " + eok(-d)) + "억";
     setVal("D", Math.abs(d)); setRefund(d < 0); $("D-pick").textContent = "";
   }
-  ["Da","Db","Dr","Hm"].forEach(function(id){
-    $(id).addEventListener("input", function(){ sanitize(this); if (id === "Hm") hRent(); else dCalc(); });
+  ["Da","Db","Dr","Ht","Hm","Hj","Hi","Hp1","Hp2"].forEach(function(id){
+    $(id).addEventListener("input", function(){ sanitize(this); if (id.charAt(0) === "H") hHelp(); else dCalc(); });
   });
   Array.prototype.forEach.call(document.querySelectorAll("#D-ex .exbtn"), function(b){
     b.addEventListener("click", function(){
@@ -617,13 +650,68 @@ footer .fn{font-size:13px;color:var(--sub);text-align:right}
     });
   });
 
-  // --- 보유 비용: 월세로
-  function hRent(){
-    if (mode.H !== "rent") return;
-    var m = num("Hm");
-    if (m === null || isNaN(m)) { $("H-line").textContent = ""; return; }
-    var h = r4(m*12/10000);
-    $("H-line").textContent = "월 " + m + "만 원 × 12 = " + eok(h) + "억 원/년";
+  // --- 기간: 단계로 어림하기 (서울 재건축 구간 평균)
+  var AVG = [3.4, 2.6, 3.5, 4], NEXT = ["사업시행인가", "관리처분인가", "착공", "입주"];
+  var stage = null, guide = null;
+  function r1(x){ return Math.round(x*10)/10; }
+  Array.prototype.forEach.call(document.querySelectorAll("#T-stage .chip"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#T-stage .chip"), function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true"); stage = Number(b.dataset.i); tGuide();
+    });
+  });
+  $("Tym").addEventListener("input", tGuide);
+  $("Tym").addEventListener("change", tGuide);
+  function tGuide(){
+    guide = null; $("T-apply").disabled = true; $("T-warn").textContent = "";
+    if (stage === null) { $("T-line").textContent = "지금 단계를 고르세요."; return; }
+    var v = $("Tym").value;
+    if (!/^\d{4}-\d{2}$/.test(v)) { $("T-line").textContent = "그 단계를 통과한 연·월을 넣으세요."; return; }
+    var now = new Date(), y = Number(v.slice(0,4)), m = Number(v.slice(5,7));
+    var months = (now.getFullYear()*12 + now.getMonth() + 1) - (y*12 + m);
+    if (months < 0) { $("T-line").textContent = "앞으로의 날짜는 넣을 수 없습니다."; return; }
+    var e = months/12, cur = r1(AVG[stage] - e);
+    if (e > AVG[stage]) $("T-warn").textContent = "평균보다 늦어지고 있습니다 — 남은 구간 최소 0.5년으로 계산";
+    if (cur < 0.5) cur = 0.5;
+    var rest = AVG.slice(stage+1), T = r1(cur + rest.reduce(function(a,b){ return a+b; }, 0));
+    var Tc = stage < 3 ? r1(cur + AVG.slice(stage+1, 3).reduce(function(a,b){ return a+b; }, 0)) : 0;
+    var Tb = stage < 3 ? 4 : cur;
+    guide = { T:T, p1:Tc, p2:r1((stage < 3 ? Math.min(1, Tc) : 0) + Tb) };
+    $("T-line").textContent = "평균적으로 약 " + T + "년 — " + NEXT[stage] + "까지 (" + AVG[stage] + " − 경과 " + months + "개월) = " + cur + "년" + (rest.length ? " + 이후 " + rest.join(" + ") + "년" : "");
+    $("T-apply").disabled = false;
+  }
+  $("T-apply").addEventListener("click", function(){
+    if (!guide) return;
+    setVal("T", guide.T); setVal("Hp1", guide.p1); setVal("Hp2", guide.p2);
+    hHelp(); calc();
+  });
+
+  // --- 보유 비용: 항목별 도우미
+  var hKind = "m";
+  Array.prototype.forEach.call(document.querySelectorAll("#H-kind .chip"), function(b){
+    b.addEventListener("click", function(){
+      Array.prototype.forEach.call(document.querySelectorAll("#H-kind .chip"), function(x){ x.setAttribute("aria-pressed","false"); });
+      b.setAttribute("aria-pressed","true"); hKind = b.dataset.v;
+      $("H-m-row").classList.toggle("hidden", hKind !== "m"); $("H-j-rows").classList.toggle("hidden", hKind !== "j");
+      if (hKind === "j" && $("Hi").value === "") {
+        var rr = state.rCustom ? num("r") : state.r;
+        if (rr !== null && !isNaN(rr)) $("Hi").value = String(rr);
+      }
+      hHelp();
+    });
+  });
+  function hHelp(){
+    if (mode.H !== "help") return;
+    var T = num("T"), t = num("Ht"), p1 = num("Hp1"), p2 = num("Hp2");
+    var live = null;
+    if (hKind === "m") { var m = num("Hm"); if (m !== null) live = r4(m*12/10000); }
+    else { var j = num("Hj"), i = num("Hi"); if (j !== null && i !== null) live = r4(j*i/100); }
+    if (!(T > 0)) { $("H-line").textContent = "먼저 ‘입주까지 남은 기간’을 넣으세요."; return; }
+    var tax = t === null ? 0 : r4(t/10000);
+    if (t === null && live === null) { $("H-line").textContent = "보유세나 거주비를 넣으면 계산합니다."; return; }
+    if ((t !== null && p1 === null) || (live !== null && p2 === null)) { $("H-line").textContent = "③ 기간을 넣으세요."; return; }
+    var a = t === null ? 0 : tax*p1, b = live === null ? 0 : live*p2, h = r4((a + b)/T);
+    $("H-line").textContent = "(보유세 " + eok(tax) + "억 × " + (p1 === null ? 0 : p1) + "년 + 거주비 " + eok(live === null ? 0 : live) + "억 × " + (p2 === null ? 0 : p2) + "년) ÷ " + T + "년 = " + eok(h) + "억/년";
     setVal("H", h); calc();
   }
 
@@ -658,6 +746,7 @@ footer .fn{font-size:13px;color:var(--sub);text-align:right}
       if (id === "D" && mode.D !== "direct") { setMode("D", "direct"); }
       if (id === "D") $("D-pick").textContent = "";
       if (id === "H" && mode.H !== "direct") setMode("H", "direct");
+      if (id === "T") { if (mode.T !== "direct") setMode("T", "direct"); hHelp(); }
       if (id === "S") { if (mode.S !== "direct") setMode("S", "direct"); $("S-pick").textContent = ""; }
       if (id === "P") cAuto();
       calc();
