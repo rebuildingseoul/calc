@@ -1,0 +1,251 @@
+/* 복사본 — 원본 02_공통자산/웹/tokens.css · 복사 2026-11-30 23:39 KST · 손으로 고치지 않는다(python3 jbj_brand.py tokens-copy) */
+/* 전반장 웹 토큰 — 자동 생성(jbj_brand.py v1.5 web_css). 손으로 고치지 않는다.
+   값을 바꾸려면: 01_운영/브랜드_컬러_시스템.md 12장 → jbj_brand.py WEB → python3 jbj_brand.py css <이 파일>
+   쓰는 법: <link rel="stylesheet" href="tokens.css">  색은 hex 대신 var(--jb-…)만 쓴다(lint가 hex를 잡는다).
+   다크: 기기 설정을 따르고, <html data-theme="light|dark">로 강제할 수 있다. */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+:root {
+  color-scheme: light;
+  --jb-font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --jb-sp-xs: 8px;
+  --jb-sp-s: 16px;
+  --jb-sp-m: 24px;
+  --jb-sp-l: 32px;
+  --jb-sp-xl: 48px;
+  --jb-sp-xxl: 64px;
+  --jb-sp-xxxl: 96px;
+  --jb-radius-tag: 6px;
+  --jb-radius-chip: 12px;
+  --jb-radius-card: 18px;
+  --jb-ring: 2px;            /* 포커스 링 두께 */
+  --jb-ring-gap: 2px;        /* 링과 부품 사이 틈(바탕색이 보인다) */
+  --jb-bg: #FFFFFF;
+  --jb-surface: #FFFFFF;
+  --jb-sunken: #F1F2F4;
+  --jb-raised: #E9ECF1;
+  --jb-text: #1F3A5F;
+  --jb-text-sub: #596072;
+  --jb-text-disabled: #8A90A0;
+  --jb-text-on-ink: #FFFFFF;
+  --jb-text-on-ink-sub: #C9CDD8;
+  --jb-border-subtle: #D5D8DF;
+  --jb-border: #A7ACB8;
+  --jb-border-strong: #596072;
+  --jb-primary: #1B2238;
+  --jb-primary-hover: #3A4257;
+  --jb-primary-pressed: #121624;
+  --jb-on-primary: #FFFFFF;
+  --jb-secondary-hover: #F1F2F4;
+  --jb-secondary-pressed: #E9ECF1;
+  --jb-selected: #E9ECF1;
+  --jb-selected-edge: #1B2238;
+  --jb-focus: #1F3A5F;
+  --jb-focus-on-ink: #FFFFFF;
+  --jb-ink-bg: #1B2238;
+  --jb-disabled-bg: #F1F2F4;
+  --jb-disabled-edge: #D5D8DF;
+  --jb-done: #1B2238;
+  --jb-on-done: #FFFFFF;
+  --jb-track: #D5D8DF;
+  --jb-pin: #F2B829;
+  --jb-error: #B83228;
+  --jb-warn: #85620B;
+  --jb-warn-bg: #FCEFD0;
+  --jb-link: #2E3F86;
+  --jb-danger: #B83228;
+  --jb-danger-hover: #9C2A22;
+  --jb-danger-pressed: #81231C;
+  --jb-on-danger: #FFFFFF;
+  --jb-ink-btn: #3A4257;
+  --jb-ink-btn-hover: #52596B;
+  --jb-scrim: rgba(27, 34, 56, .55);
+  --jb-up: #B83228;
+  --jb-down: #2D5BB0;
+  --jb-hilite: #F2B829;
+  --jb-hilite-text: #1F3A5F;
+  --jb-emph-on-ink: #F2B829;
+  --jb-stack-1: #1B2238;
+  --jb-stack-2: #8A90A0;
+  --jb-stack-3: #DCE5F1;
+  --jb-stack-4: #4F6D90;
+  --jb-stack-5: #D5D8DF;
+  --jb-stack-key: #B8860B;
+  --jb-in: #286859;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --jb-bg: #131827;
+    --jb-surface: #1B2238;
+    --jb-sunken: #131827;
+    --jb-raised: #262E47;
+    --jb-text: #E9ECF1;
+    --jb-text-sub: #C9CDD8;
+    --jb-text-disabled: #8A90A0;
+    --jb-text-on-ink: #E9ECF1;
+    --jb-text-on-ink-sub: #C9CDD8;
+    --jb-border-subtle: #3A4257;
+    --jb-border: #3A4257;
+    --jb-border-strong: #8A90A0;
+    --jb-primary: #E9ECF1;
+    --jb-primary-hover: #FFFFFF;
+    --jb-primary-pressed: #C9CDD8;
+    --jb-on-primary: #1B2238;
+    --jb-secondary-hover: #262E47;
+    --jb-secondary-pressed: #131827;
+    --jb-selected: #262E47;
+    --jb-selected-edge: #E9ECF1;
+    --jb-focus: #E9ECF1;
+    --jb-focus-on-ink: #E9ECF1;
+    --jb-ink-bg: #262E47;
+    --jb-disabled-bg: #131827;
+    --jb-disabled-edge: #3A4257;
+    --jb-done: #DCE5F1;
+    --jb-on-done: #1B2238;
+    --jb-track: #3A4257;
+    --jb-pin: #F2B829;
+    --jb-error: #E8746A;
+    --jb-warn: #F2B829;
+    --jb-warn-bg: #131827;
+    --jb-link: #8FB2E8;
+    --jb-danger: #E8746A;
+    --jb-danger-hover: #EB8980;
+    --jb-danger-pressed: #EF9E97;
+    --jb-on-danger: #1B2238;
+    --jb-ink-btn: #3A4257;
+    --jb-ink-btn-hover: #52596B;
+    --jb-scrim: rgba(0, 0, 0, .6);
+    --jb-up: #E8746A;
+    --jb-down: #8FB2E8;
+    --jb-hilite: transparent;
+    --jb-hilite-text: #F2B829;
+    --jb-emph-on-ink: #F2B829;
+    --jb-stack-1: #E9ECF1;
+    --jb-stack-2: #8A90A0;
+    --jb-stack-3: #3A4257;
+    --jb-stack-4: #8FB2E8;
+    --jb-stack-5: #4F6D90;
+    --jb-stack-key: #B8860B;
+    --jb-in: #72BCA8;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --jb-bg: #131827;
+  --jb-surface: #1B2238;
+  --jb-sunken: #131827;
+  --jb-raised: #262E47;
+  --jb-text: #E9ECF1;
+  --jb-text-sub: #C9CDD8;
+  --jb-text-disabled: #8A90A0;
+  --jb-text-on-ink: #E9ECF1;
+  --jb-text-on-ink-sub: #C9CDD8;
+  --jb-border-subtle: #3A4257;
+  --jb-border: #3A4257;
+  --jb-border-strong: #8A90A0;
+  --jb-primary: #E9ECF1;
+  --jb-primary-hover: #FFFFFF;
+  --jb-primary-pressed: #C9CDD8;
+  --jb-on-primary: #1B2238;
+  --jb-secondary-hover: #262E47;
+  --jb-secondary-pressed: #131827;
+  --jb-selected: #262E47;
+  --jb-selected-edge: #E9ECF1;
+  --jb-focus: #E9ECF1;
+  --jb-focus-on-ink: #E9ECF1;
+  --jb-ink-bg: #262E47;
+  --jb-disabled-bg: #131827;
+  --jb-disabled-edge: #3A4257;
+  --jb-done: #DCE5F1;
+  --jb-on-done: #1B2238;
+  --jb-track: #3A4257;
+  --jb-pin: #F2B829;
+  --jb-error: #E8746A;
+  --jb-warn: #F2B829;
+  --jb-warn-bg: #131827;
+  --jb-link: #8FB2E8;
+  --jb-danger: #E8746A;
+  --jb-danger-hover: #EB8980;
+  --jb-danger-pressed: #EF9E97;
+  --jb-on-danger: #1B2238;
+  --jb-ink-btn: #3A4257;
+  --jb-ink-btn-hover: #52596B;
+  --jb-scrim: rgba(0, 0, 0, .6);
+  --jb-up: #E8746A;
+  --jb-down: #8FB2E8;
+  --jb-hilite: transparent;
+  --jb-hilite-text: #F2B829;
+  --jb-emph-on-ink: #F2B829;
+  --jb-stack-1: #E9ECF1;
+  --jb-stack-2: #8A90A0;
+  --jb-stack-3: #3A4257;
+  --jb-stack-4: #8FB2E8;
+  --jb-stack-5: #4F6D90;
+  --jb-stack-key: #B8860B;
+  --jb-in: #72BCA8;
+}
+
+/* ── 기본 부품(12-3). 도구마다 다시 만들지 않는다 ───────────────────────── */
+html { font-family: var(--jb-font); background: var(--jb-bg); color: var(--jb-text); -webkit-text-size-adjust: 100%; }
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--jb-ring) solid var(--jb-focus); outline-offset: var(--jb-ring-gap); }
+.jb-on-ink :focus-visible { outline-color: var(--jb-focus-on-ink); }
+a { color: var(--jb-link); text-underline-offset: 3px; }
+
+.jb-btn { font: 700 16px/1.2 var(--jb-font); min-height: 44px; padding: 0 18px; border-radius: var(--jb-radius-chip);
+  border: 1.5px solid var(--jb-primary); background: var(--jb-primary); color: var(--jb-on-primary); cursor: pointer; }
+.jb-btn:hover { background: var(--jb-primary-hover); border-color: var(--jb-primary-hover); }
+.jb-btn:active { background: var(--jb-primary-pressed); border-color: var(--jb-primary-pressed); }
+.jb-btn--sub { background: var(--jb-surface); color: var(--jb-text); border-color: var(--jb-border-strong); }
+.jb-btn--sub:hover { background: var(--jb-secondary-hover); border-color: var(--jb-border-strong); }
+.jb-btn--sub:active { background: var(--jb-secondary-pressed); }
+.jb-btn:disabled, .jb-btn[aria-disabled="true"] { background: var(--jb-disabled-bg); border: 1.5px dashed var(--jb-disabled-edge);
+  color: var(--jb-text-disabled); cursor: not-allowed; }
+
+/* 위험 버튼: 삭제·초기화의 '마지막 확인'에만. 옆에 취소(.jb-btn--sub)를 둔다. 첫 진입 버튼에는 쓰지 않는다 */
+.jb-btn--danger { background: var(--jb-danger); border-color: var(--jb-danger); color: var(--jb-on-danger); }
+.jb-btn--danger:hover { background: var(--jb-danger-hover); border-color: var(--jb-danger-hover); }
+.jb-btn--danger:active { background: var(--jb-danger-pressed); border-color: var(--jb-danger-pressed); }
+.jb-ink .jb-btn--ink { background: var(--jb-ink-btn); border-color: var(--jb-ink-btn); color: var(--jb-text-on-ink); }
+.jb-ink .jb-btn--ink:hover { background: var(--jb-ink-btn-hover); border-color: var(--jb-ink-btn-hover); }
+
+.jb-input { font: 500 16px/1.4 var(--jb-font); min-height: 44px; padding: 8px 12px; width: 100%;
+  border: 1.5px solid var(--jb-border-strong); border-radius: 10px; background: var(--jb-surface); color: var(--jb-text); }
+.jb-input::placeholder { color: var(--jb-text-sub); }
+.jb-input[aria-invalid="true"] { border: 2px solid var(--jb-error); }
+.jb-input:disabled { background: var(--jb-disabled-bg); border-style: dashed; border-color: var(--jb-disabled-edge); color: var(--jb-text-disabled); }
+.jb-err { color: var(--jb-error); font-weight: 600; font-size: 14px; margin-top: 6px; }
+.jb-err::before { content: "✕ "; font-weight: 800; }                 /* 오류 = 빨강 + ✕ + 문구(색만으로 전하지 않는다) */
+
+.jb-tab { background: var(--jb-sunken); color: var(--jb-text); border: 1.5px solid var(--jb-border-subtle); border-radius: var(--jb-radius-chip); }
+.jb-tab[aria-selected="true"], .jb-tab[aria-pressed="true"] { background: var(--jb-selected); border: 2px solid var(--jb-selected-edge); font-weight: 800; }
+
+.jb-check { inline-size: 28px; block-size: 28px; border-radius: 8px; border: 2px solid var(--jb-border-strong);
+  display: inline-grid; place-items: center; background: var(--jb-surface); color: transparent; font-weight: 800; }
+.jb-check[aria-checked="true"], input:checked + .jb-check { background: var(--jb-done); border-color: var(--jb-done); color: var(--jb-on-done); }
+.jb-check[aria-checked="true"]::after, input:checked + .jb-check::after { content: "✓"; }
+
+.jb-bar { height: 8px; border-radius: 4px; background: var(--jb-track); overflow: hidden; }
+.jb-bar > i { display: block; height: 100%; background: var(--jb-done); }
+
+.jb-chip { display: inline-flex; align-items: center; min-height: 30px; padding: 0 12px; border-radius: var(--jb-radius-chip);
+  border: 1.5px solid currentColor; font: 700 14px/1 var(--jb-font); color: var(--jb-text); background: var(--jb-surface); }
+.jb-chip--warn { color: var(--jb-warn); }
+.jb-note { border-radius: var(--jb-radius-chip); padding: 12px 14px; background: var(--jb-sunken); border-left: 4px solid var(--jb-text); }
+.jb-note--warn { background: var(--jb-warn-bg); border-left-color: var(--jb-warn); }
+.jb-note--warn strong { color: var(--jb-warn); }
+.jb-note--error { border-left-color: var(--jb-error); }
+.jb-note--error strong { color: var(--jb-error); }
+
+.jb-stack { display: flex; gap: 2px; height: 30px; padding: 0; margin: 6px 0 12px; border: 1px solid var(--jb-border-strong); border-radius: 8px; overflow: hidden; background: var(--jb-surface); }   /* 누적 막대(12-7): 칸 사이 2px 틈 = 바탕, 둘레 1px */
+.jb-stack > span { display: block; height: 100%; min-width: 2px; }
+.jb-sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--jb-border); flex: none; }   /* 범례 색 네모 — 뜻은 옆 글자가 맡는다 */
+.jb-up { color: var(--jb-up); font-weight: 800; }   .jb-up::before { content: "▲ "; }
+.jb-down { color: var(--jb-down); font-weight: 800; } .jb-down::before { content: "▼ "; }
+.jb-hilite { font-weight: 800; color: var(--jb-hilite-text);
+  background: linear-gradient(transparent 57%, var(--jb-hilite) 57%); padding: 0 2px; }
+.jb-ink { background: var(--jb-ink-bg); color: var(--jb-text-on-ink); }   /* 먹남 머리띠(다크 = 한 단 밝은 면). 안에 .jb-on-ink를 함께 붙인다 */
+.jb-ink small { color: var(--jb-text-on-ink-sub); }
+.jb-ink em { font-style: normal; font-weight: 800; color: var(--jb-emph-on-ink); }   /* 먹남 위 강조 1구절 = 노란 글자 */
+.jb-pin { background: var(--jb-pin); color: #1B2238; font-weight: 800; border-radius: 6px; padding: 0 6px; }   /* 진행 '지금' 칸 — 글자 '지금' 필수 */
