@@ -1,5 +1,5 @@
-/* 복사본 — 원본 02_공통자산/웹/tokens.css · 복사 2026-11-30 23:39 KST · 손으로 고치지 않는다(python3 jbj_brand.py tokens-copy) */
-/* 전반장 웹 토큰 — 자동 생성(jbj_brand.py v1.5 web_css). 손으로 고치지 않는다.
+/* 복사본 — 원본 02_공통자산/웹/tokens.css · 복사 2026-11-30 23:48 KST · 손으로 고치지 않는다(python3 jbj_brand.py tokens-copy) */
+/* 전반장 웹 토큰 — 자동 생성(jbj_brand.py v1.6 web_css). 손으로 고치지 않는다.
    값을 바꾸려면: 01_운영/브랜드_컬러_시스템.md 12장 → jbj_brand.py WEB → python3 jbj_brand.py css <이 파일>
    쓰는 법: <link rel="stylesheet" href="tokens.css">  색은 hex 대신 var(--jb-…)만 쓴다(lint가 hex를 잡는다).
    다크: 기기 설정을 따르고, <html data-theme="light|dark">로 강제할 수 있다. */
@@ -122,10 +122,10 @@
     --jb-hilite-text: #F2B829;
     --jb-emph-on-ink: #F2B829;
     --jb-stack-1: #E9ECF1;
-    --jb-stack-2: #8A90A0;
-    --jb-stack-3: #3A4257;
-    --jb-stack-4: #8FB2E8;
-    --jb-stack-5: #4F6D90;
+    --jb-stack-2: #8FB2E8;
+    --jb-stack-3: #4F6D90;
+    --jb-stack-4: #C9CDD8;
+    --jb-stack-5: #3A4257;
     --jb-stack-key: #B8860B;
     --jb-in: #72BCA8;
   }
@@ -178,10 +178,10 @@
   --jb-hilite-text: #F2B829;
   --jb-emph-on-ink: #F2B829;
   --jb-stack-1: #E9ECF1;
-  --jb-stack-2: #8A90A0;
-  --jb-stack-3: #3A4257;
-  --jb-stack-4: #8FB2E8;
-  --jb-stack-5: #4F6D90;
+  --jb-stack-2: #8FB2E8;
+  --jb-stack-3: #4F6D90;
+  --jb-stack-4: #C9CDD8;
+  --jb-stack-5: #3A4257;
   --jb-stack-key: #B8860B;
   --jb-in: #72BCA8;
 }
@@ -240,7 +240,7 @@ a { color: var(--jb-link); text-underline-offset: 3px; }
 
 .jb-stack { display: flex; gap: 2px; height: 30px; padding: 0; margin: 6px 0 12px; border: 1px solid var(--jb-border-strong); border-radius: 8px; overflow: hidden; background: var(--jb-surface); }   /* 누적 막대(12-7): 칸 사이 2px 틈 = 바탕, 둘레 1px */
 .jb-stack > span { display: block; height: 100%; min-width: 2px; }
-.jb-sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--jb-border); flex: none; }   /* 범례 색 네모 — 뜻은 옆 글자가 맡는다 */
+.jb-sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid var(--jb-border-strong); flex: none; }   /* 범례 색 네모 — 뜻은 옆 글자가 맡는다 */
 .jb-up { color: var(--jb-up); font-weight: 800; }   .jb-up::before { content: "▲ "; }
 .jb-down { color: var(--jb-down); font-weight: 800; } .jb-down::before { content: "▼ "; }
 .jb-hilite { font-weight: 800; color: var(--jb-hilite-text);
