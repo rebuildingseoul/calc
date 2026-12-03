@@ -118,7 +118,7 @@ with sync_playwright() as p:
     rows = pg.eval_on_selector_all("#yr tbody tr", "rs => rs.map(r => r.innerText.replace(/\\s+/g, ' '))")
     chk("수정② 표 설명 가정 한 줄", "공시가격 칩은 마감선 계산에만 쓰고, 이 표의 시세에는 반영하지 않습니다" in txt(pg, "#yrNote"), txt(pg, "#yrNote"))
     chk("수정③ 오차 방향 한 줄", "HF 예상연금조회보다 최대 1천 원 적게 나올 수 있습니다" in pg.text_content("details .f"), "접힌 계산 방법(text_content)")
-    chk("수정④ 체크 3줄 문구", all(k in txt(pg, ".check") for k in ["공동상속인 동의 없이", "250만 원까지 압류가 금지", "건강보험료 소득에 잡히지 않아요"]), txt(pg, ".check")[:80])
+    chk("수정④ 체크 3줄 문구", all(k in txt(pg, ".check") for k in ["공동상속인 동의 없이", "250만 원까지 압류가 금지", "건강보험료 소득에 잡히지 않아요", "은퇴 뒤 지역가입자라면, 집(재산)에 매겨지는 보험료는 주택연금과 상관없이 그대로 냅니다"]), txt(pg, ".check")[:80])
     chk("P10 표 65세 75.8 … 75세 114.3", len(rows) >= 11 and "65세 75.8만 원" in rows[0] and any("75세 114.3만 원" in r for r in rows), [txt(pg, "#dl2b"), rows[:1], rows[-1:], len(rows)])
 
     # 공통: 콘솔 오류·외부 요청·URL 파라미터·저장
