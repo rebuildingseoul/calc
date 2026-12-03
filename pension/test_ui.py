@@ -70,6 +70,7 @@ with sync_playwright() as p:
     pg.fill("#ayY", "75"); pg.fill("#S", "15")
     d2 = txt(pg, "#d2l")
     chk("P4 금액", "366.6" in txt(pg, "#heroV"), txt(pg, "#heroV"))
+    chk("수정① 천장 1억당 = 반영 10억 기준 36.7", "반영된 10억 원 기준 1억당 약 36.7만 원" in txt(pg, "#heroN"), txt(pg, "#heroN"))
     chk("P4 D2 12억 초과 3억", "12억 원 초과분 3억 원" in d2, d2)
     chk("P4 D2 10억부터·5억 미반영", "10억 원 칸부터" in d2 and "사실상 5억 원어치" in d2, d2)
     if OUT:
@@ -86,6 +87,9 @@ with sync_playwright() as p:
     d = txt(pg, "#dl1b") + " | " + txt(pg, "#dl1s")
     chk("P6 관리처분까지(이번 달 기준)", re.search(r"약 2\.[23]년 뒤 — 2029년 [1-3]월쯤", d) is not None and re.search(r"그때 7[12]세", d) is not None, d)
     chk("D4·D5 안내 표시", pg.is_visible("#d45"), pg.is_visible("#d45"))
+    chk("수정⑤ D1 재건축 줄", "재건축 단계: 관리처분인가 전 — 가능(마감선 아래 확인)" in txt(pg, "#d1why") and txt(pg, "#d1v").strip() == "가능", txt(pg, "#d1v") + " / " + txt(pg, "#d1why").replace("\n", " · "))
+    if OUT:
+        pg.locator("#d1").screenshot(path=f"{OUT}/05_D1재건축_사업시행인가.png")
 
     # P7
     reset(pg); pg.fill("#ayY", "65"); pg.fill("#S", "6"); chip(pg, "pubMode", "gt")
@@ -112,6 +116,9 @@ with sync_playwright() as p:
     # P10: 65세·3억, 마감선 약 10년(공시 10억 + 상승률 직접 1.84%)
     reset(pg); pg.fill("#ayY", "65"); pg.fill("#S", "3"); chip(pg, "pubMode", "num"); pg.fill("#pub", "10"); pg.fill("#rateIn", "1.84")
     rows = pg.eval_on_selector_all("#yr tbody tr", "rs => rs.map(r => r.innerText.replace(/\\s+/g, ' '))")
+    chk("수정② 표 설명 가정 한 줄", "공시가격 칩은 마감선 계산에만 쓰고, 이 표의 시세에는 반영하지 않습니다" in txt(pg, "#yrNote"), txt(pg, "#yrNote"))
+    chk("수정③ 오차 방향 한 줄", "HF 예상연금조회보다 최대 1천 원 적게 나올 수 있습니다" in pg.text_content("details .f"), "접힌 계산 방법(text_content)")
+    chk("수정④ 체크 3줄 문구", all(k in txt(pg, ".check") for k in ["공동상속인 동의 없이", "250만 원까지 압류가 금지", "건강보험료 소득에 잡히지 않아요"]), txt(pg, ".check")[:80])
     chk("P10 표 65세 75.8 … 75세 114.3", len(rows) >= 11 and "65세 75.8만 원" in rows[0] and any("75세 114.3만 원" in r for r in rows), [txt(pg, "#dl2b"), rows[:1], rows[-1:], len(rows)])
 
     # 공통: 콘솔 오류·외부 요청·URL 파라미터·저장

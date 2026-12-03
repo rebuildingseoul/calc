@@ -300,9 +300,9 @@ table.yr tr.end td,table.yr tr.end th{font-weight:800}
       <div class="card">
         <h2>가입 전에 체크 3줄</h2>
         <ul class="why check">
-          <li><b>신탁방식</b> — 가입자가 먼저 떠나도 배우자에게 자동으로 이어집니다(자녀 동의 불필요).</li>
-          <li><b>지킴이통장</b> — 주택연금 지킴이통장으로 받으면 월 250만 원까지 압류되지 않습니다.</li>
-          <li><b>건보료</b> — 받는 돈은 소득으로 잡히지 않지만, 집에 붙는 재산분 건보료는 그대로입니다.</li>
+          <li><b>신탁방식</b> — 가입자가 먼저 떠나도 배우자가 공동상속인 동의 없이 그대로 이어받습니다(신탁방식). <span class="src">근거: <a href="https://www.easylaw.go.kr/CSP/CsmMain.laf?csmSeq=730" rel="noopener">찾기쉬운 생활법령정보 ‘주택연금’</a>(한국주택금융공사 담보제공방식 비교)</span></li>
+          <li><b>지킴이통장</b> — 월지급금 중 250만 원까지 압류가 금지되는 전용 통장이 있습니다. <span class="src">근거: 한국주택금융공사 주택연금 안내 ‘주택연금 지킴이 통장’</span></li>
+          <li><b>건보료</b> — 매달 받는 돈은 대출이라 건강보험료 소득에 잡히지 않아요. 집 자체(재산)에 붙는 보험료는 그대로예요. <span class="src">근거: <a href="https://kbthink.com/pension/plan/gw/250729-2.html" rel="noopener">KB Think ‘연금 받으면 건강보험료에 영향을 미칠까?’</a>(2025.7.29) · <a href="https://www.nhis.or.kr/static/html/wbma/b/wbmab0101.html" rel="noopener">국민건강보험 지역가입자 부과체계</a></span></li>
         </ul>
         <p class="note">자세한 조건: <a href="https://bank.hf.go.kr/" rel="noopener">한국주택금융공사 인터넷 금융서비스</a> → 주택연금 · 고객센터 1688-8114</p>
       </div>
@@ -313,7 +313,7 @@ table.yr tr.end td,table.yr tr.end th{font-weight:800}
     <summary>계산 방법 (표·식 공개)</summary>
     <div class="f">
       <p><b>월지급금 표</b><br>한국주택금융공사 「일반주택 월수령액 및 인출한도 일람표(’26.6월)」 — 2026년 6월 1일 신청접수분부터 적용, 부부 중 연소자 기준, 종신지급방식·정액형, 55~90세 × 시세 1~12억 원(천 원 단위). 표의 칸 값은 그대로 씁니다.</p>
-      <p><b>칸 사이 시세</b><br><code>월지급금 = 아래 칸 + (위 칸 − 아래 칸) × 소수 부분</code><br>단, 위 칸이 그 나이의 최대 금액(천장)이면 <code>아래 칸 + 1억당 금액 × 소수 부분</code>으로 올리고 천장에서 멈춥니다(1억당 금액 = 천장에 닿지 않은 가장 큰 칸 ÷ 억). HF 예상연금조회 5건과 비교해 차이는 1천 원 이내였습니다(2026.12.3).</p>
+      <p><b>칸 사이 시세</b><br><code>월지급금 = 아래 칸 + (위 칸 − 아래 칸) × 소수 부분</code><br>단, 위 칸이 그 나이의 최대 금액(천장)이면 <code>아래 칸 + 1억당 금액 × 소수 부분</code>으로 올리고 천장에서 멈춥니다(1억당 금액 = 천장에 닿지 않은 가장 큰 칸 ÷ 억). HF 예상연금조회 5건과 비교해 차이는 1천 원 이내였습니다(2026.12.3). 표가 천 원 미만을 버린 값이라, HF 예상연금조회보다 최대 1천 원 적게 나올 수 있습니다.</p>
       <p><b>표 밖</b><br>시세 12억 원 초과는 12억 원으로 계산합니다(HF 기준). 55세 미만·90세 초과·시세 1억 원 미만은 표에 칸이 없어 계산하지 않습니다.</p>
       <p><b>나이</b><br>생년월로 이번 달 기준 만 나이를 셉니다. 생일이 이번 달이면 지난 것으로 봅니다 — 실제 HF 계산은 생년월일 기준이라 1살 차이가 날 수 있습니다.</p>
       <p><b>① 관리처분계획인가까지</b><br><code>남은 기간 = (지금 구간 평균 − 통과 후 경과) + 이후 구간 평균</code> — 손익분기 신축가 계산기와 같은 규칙. 경과는 통과한 달부터 이번 달까지 개월 수 ÷ 12, 지금 구간이 0.5년 미만으로 남으면 0.5년.</p>
@@ -406,7 +406,10 @@ table.yr tr.end td,table.yr tr.end th{font-weight:800}
     if (r) {
       $("heroV").innerHTML = (r.exact ? "" : "약 ") + man(r.v) + "<small> 만 원</small>";
       var base = Math.min(S, 12);
-      $("heroN").textContent = "부부 중 어린 쪽 " + Y.a + "세 · 시세 " + S + "억 원" + (S > 12 ? "(12억 원으로 계산)" : "") + " · 시세 1억 원당 약 " + (Math.round(r.v / S) / 10).toFixed(1) + "만 원";
+      // ① 천장에 걸리면 1억당은 '반영된 금액' 기준으로(시세로 나누면 나이별 1억당 감각과 어긋남)
+      var K0 = T.capCell(Y.a), X = (K0 !== null && S > K0) ? K0 : Math.min(S, 12);
+      $("heroN").textContent = "부부 중 어린 쪽 " + Y.a + "세 · 시세 " + S + "억 원" + (S > 12 ? "(12억 원으로 계산)" : "") + " · " +
+        (X < S ? "반영된 " + X + "억 원 기준 1억당 약 " : "시세 1억 원당 약 ") + (Math.round(r.v / X) / 10).toFixed(1) + "만 원";
     } else {
       $("heroV").innerHTML = "확인 불가";
       $("heroN").textContent = Y.a < 55 || Y.a > 90 ? "어린 쪽 " + Y.a + "세는 HF 표(55~90세)에 칸이 없습니다 — HF 예상연금조회로 확인하세요." : "시세 1억 원 미만은 HF 표에 칸이 없습니다 — HF 예상연금조회로 확인하세요.";
@@ -474,7 +477,7 @@ table.yr tr.end td,table.yr tr.end th{font-weight:800}
       h += "<tr" + (i === n ? ' class="end"' : "") + "><th>" + (i === 0 ? "지금" : i + "년 뒤") + "</th><td>" + a + "세</td><td>" + (rr ? amt(rr) : "—") + "</td></tr>";
     }
     t.innerHTML = h + "</tbody>";
-    $("yrNote").textContent = "시세 " + S + "억 원이 그대로라고 두고 나이만 늘린 값입니다(HF 표 55~90세 밖은 ‘—’)." + (real > 15 ? " 15년 뒤까지만 보여 줍니다." : "");
+    $("yrNote").textContent = "시세 " + S + "억 원이 그대로라고 두고 나이만 늘린 값입니다(HF 표 55~90세 밖은 ‘—’). 공시가격 칩은 마감선 계산에만 쓰고, 이 표의 시세에는 반영하지 않습니다." + (real > 15 ? " 15년 뒤까지만 보여 줍니다." : "");
   }
   function ageAt(Y, end){
     if (Y.ym) return "그때 " + E.ageFromYM(Y.ym, end) + "세";

@@ -87,7 +87,8 @@
     else bad.push("그 집에 살고 있지 않음(예외 사유 없음)");
     if (i.rebuild) {
       if (i.stage === "mgmt") bad.push("관리처분계획인가 이후 단계 — 신규 가입 불가");
-      else ok.push("재건축·재개발: 관리처분계획인가 전 단계");
+      else if (!i.stage) cond.push("재건축 단계를 골라 주세요(관리처분계획인가 전까지만 가입 가능)");
+      else ok.push("재건축 단계: 관리처분인가 전 — 가능(마감선 아래 확인)");
     }
     var level = bad.length ? "어려움" : cond.length ? "조건부" : "가능";
     return { level: level, bad: bad, cond: cond, ok: ok };
