@@ -1,4 +1,4 @@
-/* 주택연금 계산기 엔진 v1 (2026-12-03) — 화면과 테스트(test_engine.mjs)가 함께 쓴다.
+/* 주택연금 계산기 엔진 v2 (2026-12-05 확장판) — v1 + E4 대출잔액 — 화면과 테스트(test_engine.mjs)가 함께 쓴다.
  * 표: data/table_20260601.json (HF 일반주택 일람표 '26.6월, 종신·정액형, 부부 중 연소자, 천 원)
  * 칸 값은 표 그대로. 칸 사이는 직선 보간, 단 위 칸이 그 나이 천장이면 '아래 칸 + 1억당 비율'로 올리고 천장에서 멈춘다
  * (HF 예상연금조회 5건 대조 최대 오차 0.93천 원 — 20_시리즈/S4-계산기/주택연금/원문/예상연금조회_20261203/대조.md).
@@ -94,6 +94,44 @@
     return { level: level, bad: bad, cond: cond, ok: ok };
   }
 
-  var api = { make: make, ageFromYM: ageFromYM, addMonths: addMonths, toMgmt: toMgmt, toCap: toCap, judge: judge, r1: r1, AVG: AVG };
+  /* ── E4 대출잔액 — 확정 식 (01_운영/결정/2026-12-05_주택연금_E4산식_확정.md 1장) ─────────────
+   *   잔액(t+1) = (잔액(t) + 월지급금(t) + 개별인출금(t)) x (1 + g/12) x (1 + r/12)
+   *   잔액(0)   = 주택가격 x 초기보증료율(1.0%)
+   *   r = 연 대출금리(소수), g = 연보증료율(소수). '일할 계산'은 1/12로 처리한다(확정 문서 2-2).
+   *   잔액(t)의 뜻: t개월이 지난 시점, (t+1)번째 지급 직전의 잔액.
+   *   단위는 부르는 쪽이 정한다(원이든 천 원이든 한 단위로만 넣으면 된다).
+   *   보증료를 먼저 붙이고 그 보증료에도 그 달 이자가 붙는 곱셈형이다(확정 문서 2-3).
+   */
+  function balStep(B, m, draw, r, g) {
+    var base = B + m + (draw || 0), f = base * g / 12, i = (base + f) * r / 12;
+    return { B: base + f + i, fee: f, intr: i };
+  }
+  // opt: {B0, monthly, r, g, months, draws} draws = {개월수: 인출금}. 돌려주는 배열은 길이 months+1(0개월 포함)
+  function balRun(opt) {
+    var B = opt.B0, paid = 0, intr = 0, fee = 0, d = opt.draws || {};
+    var out = [{ n: 0, B: B, paid: 0, intr: 0, fee: 0, draw: 0 }], drawn = 0;
+    for (var t = 0; t < opt.months; t++) {
+      var w = d[t] || 0, x = balStep(B, opt.monthly, w, opt.r, opt.g);
+      B = x.B; paid += opt.monthly; intr += x.intr; fee += x.fee; drawn += w;
+      out.push({ n: t + 1, B: B, paid: paid, intr: intr, fee: fee, draw: drawn });
+    }
+    return out;
+  }
+  function balAt(B0, m, r, g, N, draws) { return balRun({ B0: B0, monthly: m, r: r, g: g, months: N, draws: draws })[N].B; }
+  // 닫힌 식(검산용, 인출금 0일 때). q = (1+g/12)(1+r/12)
+  function balClosed(B0, m, r, g, N) {
+    var q = (1 + g / 12) * (1 + r / 12);
+    if (q === 1) return B0 + m * N;
+    return B0 * Math.pow(q, N) + m * (Math.pow(q, N + 1) - q) / (q - 1);
+  }
+  // 초기보증료 = 주택가격 x 초기보증료율. 주택가격에 상한이 걸리는지는 원문 미확인(확정 문서 6장)
+  //   → 시제품이 쓴 min(시세, 12억)을 그대로 둔다. 12억 이하 집은 영향이 없다. 바꾸려면 PE/PX 확인 뒤.
+  function initFee(priceEok, initRate, capEok) {
+    var p = capEok ? Math.min(priceEok, capEok) : priceEok;
+    return p * 100000 * initRate;   // 억 -> 천 원 x 보증료율
+  }
+
+  var api = { make: make, ageFromYM: ageFromYM, addMonths: addMonths, toMgmt: toMgmt, toCap: toCap, judge: judge, r1: r1, AVG: AVG,
+    balStep: balStep, balRun: balRun, balAt: balAt, balClosed: balClosed, initFee: initFee, CAP_PUBLIC: CAP_PUBLIC };
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.PensionEngine = api;
 })(this);

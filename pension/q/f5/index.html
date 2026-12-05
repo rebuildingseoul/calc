@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="HvHSga3RWxt4r5i_sulcxTTT_KeeZgbS--jBxMegnSQ">
+<title>압류되나 — 주택연금 계산기 2026</title>
+<meta name="description" content="부부 모두 1년 넘게 비우면 지급이 멈춰요. 이사는 집을 바꿔 계속 받아요. 우리 집 조건을 넣으면 바로 그 답으로 가요.">
+<link rel="canonical" href="https://rebuildingseoul.github.io/calc/pension/q/f5/">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="압류되나 — 주택연금 계산기 2026">
+<meta property="og:description" content="부부 모두 1년 넘게 비우면 지급이 멈춰요. 이사는 집을 바꿔 계속 받아요. 우리 집 조건을 넣으면 바로 그 답으로 가요.">
+<meta property="og:url" content="https://rebuildingseoul.github.io/calc/pension/q/f5/">
+<meta property="og:image" content="https://rebuildingseoul.github.io/calc/assets/og-pension-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<link rel="icon" href="../../../assets/favicon.png">
+<link rel="stylesheet" href="../../../tokens.css">
+<style>
+@font-face{font-family:"Pretendard";font-weight:500;font-display:swap;src:url(../../../assets/pretendard-500.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url(../../../assets/pretendard-700.woff2) format("woff2")}
+@font-face{font-family:"Pretendard";font-weight:800;font-display:swap;src:url(../../../assets/pretendard-800.woff2) format("woff2")}
+/* 주택연금 계산기 확장판 v2 (2026-12-05) — 화면은 시제품 v4.2 그대로.
+   색은 ../tokens.css의 var(--jb-…)만 쓴다(hex 금지, jbj_brand.py lint).
+   시제품 hex → 토큰 대응표는 20_시리즈/S4-계산기/주택연금/검수/확장판_v2/ 보고서. */
+:root{
+  --ink:var(--jb-primary);        /* 시제품 먹남 */
+  --ink-bg:var(--jb-ink-bg);      /* 어두운 띠 바탕 */
+  --on-ink:var(--jb-text-on-ink);
+  --on-ink-sub:var(--jb-text-on-ink-sub);
+  --text:var(--jb-text);          /* 시제품 본문 남색 */
+  --sub:var(--jb-text-sub);       /* 시제품 회색(v3.6 대비 교체분) */
+  --sub2:var(--jb-text-sub);      /* 시제품 연회색(v3.6 대비 교체분) */
+  --rule:var(--jb-border-subtle);
+  --bg:var(--jb-sunken);
+  --surface:var(--jb-surface);
+  --hilite:var(--jb-pin);
+  --up:var(--jb-up);
+  --link:var(--jb-link);          /* 시제품 링크 파랑(v3.6 대비 교체분) */
+}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+html,body{background:var(--surface)}
+body{font-family:var(--jb-font);font-weight:500;color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all;font-variant-numeric:tabular-nums;overflow-x:clip;font-size:16px;line-height:1.5}
+body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--hilite);outline-offset:2px;border-radius:8px}
+[hidden]{display:none!important}
+.wrap{max-width:460px;margin:0 auto;min-height:100vh;position:relative;background:var(--bg)}
+.btn{display:block;width:100%;background:var(--ink);color:var(--jb-on-primary);text-align:center;font-size:17px;font-weight:700;border-radius:16px;padding:17px;min-height:56px}
+.btn:disabled{background:var(--jb-disabled-bg);color:var(--jb-text-disabled);cursor:default}
+.btn.ghost{background:var(--bg);color:var(--ink)}
+.pill{font-size:15px;font-weight:700;color:var(--text);background:var(--bg);border-radius:10px;padding:9px 12px;min-height:44px;white-space:nowrap}
+.up{color:var(--up)}
+.dim{color:var(--sub)}
+/* 판정 */
+.lv{display:inline-flex;align-items:center;gap:6px;font-weight:800}
+.lv i{width:9px;height:9px;border-radius:50%;background:var(--ink)}
+.lv.cond i{background:var(--hilite)}.lv.bad i{background:var(--up)}
+.why{list-style:none;margin-top:6px}
+.why li{font-size:16px;color:var(--text);padding:6px 0 6px 18px;position:relative;line-height:1.45}
+.why li:before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:50%;background:var(--jb-border)}
+.why li.b:before{background:var(--up)}.why li.c:before{background:var(--hilite)}
+.chk{list-style:none}.chk li{padding:8px 0;border-top:1px solid var(--rule)}.chk li:first-child{border-top:0}
+.fine{font-size:14px;color:var(--sub2);line-height:1.6;margin:24px 4px 0}
+/* 입력 폼 */
+.fl{display:block;padding:16px 0;border-top:1px solid var(--rule)}
+.fl:first-child{border-top:0}
+.fk{display:block;font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px}
+.fk small{font-weight:500;color:var(--sub);font-size:13px;margin-left:6px}
+.fi{display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--ink);padding:4px 0 6px}
+.fi input{flex:1;border:0;outline:0;font:inherit;font-size:22px;font-weight:700;color:var(--ink);background:transparent;min-height:40px;width:100%}
+.fi input[type=month]{font-size:18px}
+.fi em{font-style:normal;font-size:18px;font-weight:700;color:var(--sub)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chp{font-size:15px;font-weight:700;color:var(--text);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:44px}
+.chp[aria-pressed=true]{background:var(--ink);color:var(--jb-on-primary)}
+.chips.mini{gap:4px;flex-wrap:nowrap}.chips.mini .chp{min-height:44px;font-size:14px;padding:6px 12px;border-radius:9px}
+/* 아래에서 올라오는 창 */
+.sheet{position:fixed;inset:0;z-index:50;display:flex;align-items:flex-end;justify-content:center;background:var(--jb-scrim)}
+.sheet .pane{background:var(--surface);width:100%;max-width:460px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:8px 20px calc(20px + env(safe-area-inset-bottom))}
+.sheet .sh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-8px;background:var(--surface);padding:12px 0;z-index:1}
+.sheet .sh b{font-size:18px}
+/* 공통 조각 */
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--text);background:var(--jb-raised);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.tag.tmp{background:var(--jb-warn-bg);color:var(--jb-warn)}
+.post{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;margin-top:10px;text-decoration:none;color:var(--ink)}
+.post i{width:30px;height:30px;border-radius:8px;background:var(--ink);flex:none;position:relative}
+.post i:after{content:"B";position:absolute;inset:0;display:grid;place-items:center;color:var(--hilite);font-weight:800;font-style:normal;font-size:15px}
+.post span{flex:1;font-size:15px;font-weight:700;line-height:1.4}.post small{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.post em{font-style:normal;font-size:13px;color:var(--sub2);white-space:nowrap}
+.bfoot{display:flex;align-items:center;gap:12px;background:var(--ink-bg);color:var(--on-ink);border-radius:18px;padding:14px 16px;margin-top:22px}
+.bfoot .mas{width:46px;height:46px;border-radius:50%;background:var(--surface);flex:none}
+.bfoot div{flex:1}.bfoot b{display:block;font-size:15px}.bfoot span{font-size:13px;color:var(--on-ink-sub)}
+.bfoot .nb{background:var(--hilite);color:var(--ink-bg);font-weight:800;font-size:14px;border-radius:10px;padding:9px 11px;text-decoration:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.tb{width:100%;border-collapse:collapse;font-size:16px;color:var(--text)}
+.tb th,.tb td{border-top:1px solid var(--rule);padding:9px 6px;text-align:left;vertical-align:top;line-height:1.45}
+.tb th{font-size:13px;color:var(--sub)}.tb td:first-child{font-weight:700;color:var(--ink);width:30%}
+.tb td.n{text-align:right;font-weight:800;color:var(--ink);white-space:nowrap}
+.tb td.no{color:var(--sub)}
+.src{font-size:13px;color:var(--sub2);margin-top:8px}
+.big{font-size:clamp(40px,12vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+.big u{text-decoration:none;font-size:.42em;margin-left:3px}
+.big .hl{box-shadow:inset 0 -.22em 0 var(--jb-hilite);color:var(--jb-hilite-text)}   /* 다크에서는 띠가 없어지고 글씨가 금색(토큰 규칙) */
+.r1{font-size:16px;color:var(--text);margin-top:6px;line-height:1.5}
+.hold{display:flex;gap:10px;align-items:flex-start;background:var(--jb-warn-bg);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14.5px;color:var(--text)}
+.hold b{white-space:nowrap}
+.share{display:flex;gap:8px;margin-top:14px}.share .btn{font-size:15px;padding:13px;min-height:48px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--jb-on-primary);font-size:14px;border-radius:12px;padding:10px 14px;z-index:90}
+/* 카톡으로 보낼 한 장 */
+.scard{background:var(--surface);border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(27,34,56,.18);max-width:360px;margin:0 auto}
+.sch{display:flex;gap:10px;align-items:center;background:var(--ink-bg);color:var(--on-ink);padding:14px 16px}
+.sch img{width:40px;height:40px;border-radius:50%;background:var(--surface)}
+.sch small{display:block;font-size:13px;color:var(--on-ink-sub)}.sch b{font-size:17px}
+.cr{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;border-top:1px solid var(--rule);font-size:14px}.cr span{color:var(--sub)}.cr b{font-size:17px}
+.scn2{font-size:13.5px;line-height:1.5;color:var(--sub);padding:8px 16px 0;margin:0}
+.scf{font-size:13px;color:var(--sub2);padding:8px 16px 12px;line-height:1.5}
+.scb{display:flex;justify-content:space-between;align-items:center;background:var(--hilite);color:var(--ink-bg);font-weight:800;font-size:13px;padding:9px 16px}.scb em{font-style:normal}
+/* 가정 상자 — 기준 보기(펼침) */
+.asm2{background:var(--surface);border:1px dashed var(--jb-border);border-radius:16px;padding:12px 14px}
+.asm2 .ah b{display:block;font-size:15px;color:var(--ink)}.asm2 .ah span{font-size:14px;color:var(--sub)}
+.asm2 .ar{border-top:1px solid var(--rule);padding:12px 0 4px;margin-top:10px}
+.asm2 .an b{font-size:14.5px;color:var(--ink)}.asm2 .an span{display:block;font-size:14px;color:var(--sub);line-height:1.45;margin-top:2px}
+.asm2 .an em{display:block;font-style:normal;font-size:13px;color:var(--jb-warn);margin-top:4px}
+.asm2 .ac{display:grid;gap:6px;margin-top:8px}
+.asm2 .ac .chp{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 4px;min-height:52px;border-radius:12px}
+.asm2 .ac .chp b{font-size:15px}.asm2 .ac .chp small{font-size:12px;font-weight:500;line-height:1.2;text-align:center}
+.asm2 .as{font-size:13px;color:var(--sub2);margin:10px 0 0;line-height:1.5}
+.asfold{float:right;font-size:14px;font-weight:700;color:var(--link);min-height:44px;padding:0 4px}
+/* 불확실성 문구(E4 확정 문서 5장 — 문구 그대로) */
+.unc{margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.unc p{font-size:13px;color:var(--sub);line-height:1.55;margin-top:5px}
+.unc p:first-child{margin-top:0}
+/* 작은 가정 줄 */
+.asm3{background:var(--surface);border-radius:16px;padding:10px 12px}
+.asm3 .h3{display:flex;align-items:center;gap:8px}
+.asm3 .h3 b{font-size:15px;color:var(--ink)}.asm3 .h3 span{font-size:13px;color:var(--sub);flex:1}
+.asm3 .h3 button{font-size:14px;font-weight:700;color:var(--link);text-decoration:underline;min-height:44px;padding:0 6px}
+.asm3 .r3{display:flex;align-items:center;gap:8px;margin-top:7px}
+.asm3 .r3>span{flex:none;width:88px;font-size:13px;font-weight:700;color:var(--text)}
+.asm3 .r3.off>span{color:var(--sub2)}
+.asm3 .c3{flex:1;display:flex;gap:4px}.asm3 .c3 .chp{flex:1;min-height:44px;padding:5px 2px;font-size:14px;border-radius:8px}
+.asm3 .s3{font-size:13px;color:var(--sub);margin:8px 0 0;line-height:1.45}
+/* 답 창 */
+.asht{z-index:45}
+.asht .pane{max-height:88vh;animation:up .22s ease-out;transition:transform .15s}
+.asht .grab{display:flex;justify-content:center;padding:6px 0 0}
+.asht .grab i{width:40px;height:5px;border-radius:3px;background:var(--jb-border)}
+.asht .sh .gid{font-size:14px;font-weight:700;color:var(--sub);margin:0}
+.asht .ans{padding-top:0}
+.asht .ans h2{margin-top:2px}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.asht .pane{animation:none}}
+/* ===== 한 화면 ===== */
+.pg{padding:6px 12px 30px}
+.hd{display:flex;align-items:center;gap:10px;padding:10px 4px}
+.hd img{width:36px;height:36px;border-radius:50%;background:var(--surface)}
+.hd b{font-size:16px;flex:1}.hd small{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.box{background:var(--surface);border-radius:20px;padding:6px 16px;margin-top:10px}
+.sec{font-size:15px;font-weight:800;color:var(--sub);margin:24px 6px 8px;display:flex;justify-content:space-between;gap:8px}
+h1{font-size:24px;letter-spacing:-.03em;margin:16px 6px 4px}
+.lead{font-size:16px;color:var(--sub);margin:0 6px 10px}
+/* 입력 */
+.inp h1.ih{font-size:23px;letter-spacing:-.03em;margin:14px 4px 2px}
+.inp p.l{font-size:16px;color:var(--sub);margin:0 4px 6px}
+.inmsg{background:var(--jb-warn-bg);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+.opt{font-size:14px;font-weight:700;color:var(--sub);background:var(--bg);border-radius:10px;padding:10px 12px;margin:10px 0 2px}
+.gobar{position:sticky;bottom:0;z-index:20;padding:12px 0 calc(10px + env(safe-area-inset-bottom));margin-top:6px;background:linear-gradient(transparent,var(--bg) 30%)}
+.exl{font-size:14px;font-weight:700;color:var(--sub);text-decoration:underline;margin:10px 4px 0;min-height:44px;display:inline-flex;align-items:center}
+/* 판정 띠 */
+.band{position:sticky;top:0;z-index:30;background:var(--ink-bg);color:var(--on-ink);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:8px;font-size:14px;margin-top:4px}
+.band .lv{color:var(--on-ink)}.band .lv i{background:var(--on-ink)}
+.band .lv.cond i{background:var(--hilite)}
+.band .lv.bad i{background:color-mix(in srgb,var(--jb-danger) 50%,var(--on-ink))}
+.band span.t{flex:1;line-height:1.35}.band small{display:block;color:var(--on-ink-sub);font-size:13px}
+.band button{background:var(--hilite);color:var(--ink-bg);font-weight:800;font-size:14px;border-radius:9px;padding:8px 12px;min-height:44px}
+.band button.g{background:var(--jb-ink-btn);color:var(--on-ink)}
+/* 카드 6장 */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:var(--surface);border-radius:18px;padding:13px 14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;min-height:142px;box-shadow:0 1px 2px rgba(27,34,56,.05)}
+.card .q{font-size:15px;font-weight:700;line-height:1.35;color:var(--text)}
+.card .v{font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+.card .v u{text-decoration:none;font-size:14px;margin-left:2px}
+.card .v .hl{box-shadow:inset 0 -8px 0 var(--jb-hilite);color:var(--jb-hilite-text)}
+.card .s{font-size:13px;color:var(--sub);margin-top:6px;line-height:1.4}
+.card .tag{margin-left:0;margin-top:4px}
+.card .s.xs{font-size:14px;color:var(--text);margin-top:10px}.card .s.xs b{font-weight:800;color:var(--ink)}
+.card .s.hbase{font-size:13px;color:var(--sub);margin-top:4px}.card .s.hbase span{white-space:nowrap}
+.card .s.dl{font-size:14px;color:var(--text);margin-top:10px}.card .s.dl b{font-weight:800;color:var(--ink)}
+.hv{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;margin:10px 0 0;padding-top:8px;border-top:1px solid var(--rule);font-size:14px}
+.hv dt{color:var(--sub)}.hv dd{margin:0;text-align:right;font-weight:800;color:var(--ink)}
+.gg{position:relative;height:7px;border-radius:4px;margin:12px 0 3px;
+  background:linear-gradient(90deg,
+    color-mix(in srgb,var(--jb-up) 35%,var(--surface)) 0 33%,
+    color-mix(in srgb,var(--jb-pin) 45%,var(--surface)) 33% 66%,
+    color-mix(in srgb,var(--jb-down) 35%,var(--surface)) 66%)}
+.gg i{position:absolute;top:-9px;border-left:6px solid transparent;border-right:6px solid transparent;border-top:8px solid var(--ink);transform:translateX(-6px)}
+.bar{height:7px;border-radius:4px;background:var(--jb-track);margin:12px 0 3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ink)}
+.gl{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+/* 앞으로 N년 */
+.scn{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0 4px;font-size:14px;color:var(--sub);font-weight:700}
+.vs{display:grid;grid-template-columns:auto 1fr 1fr;font-size:15px;margin:6px 0 4px}
+.vs div{padding:8px 6px;border-top:1px solid var(--rule)}
+.vs .h{font-size:13px;color:var(--sub);font-weight:700;border-top:0}.vs .n{text-align:right;font-weight:800}
+.vs small{display:block;font-size:13px;color:var(--sub);font-weight:500}
+.mt{display:flex;gap:6px;padding:12px 0 4px}
+.mt button{flex:1;background:var(--bg);border-radius:10px;padding:8px 6px;font-size:14px;font-weight:700;color:var(--text);min-height:44px}
+.mt button[aria-pressed=true]{background:var(--ink);color:var(--jb-on-primary)}
+.fig{position:relative;height:210px;margin-top:6px}.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.c-grid{stroke:var(--rule)}
+.c-ax{fill:var(--sub);font-size:12px}
+.c-h0{stroke:var(--jb-text-disabled)}
+.c-hs{stroke:var(--jb-border-strong)}
+.c-bal{stroke:var(--ink)}
+.c-dead{stroke:var(--hilite)}
+.c-deadt{fill:var(--jb-warn);font-size:12px}
+.c-cross{fill:var(--up)}
+.c-crosst{fill:var(--up);font-size:12px}
+.lgd{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--sub);padding:6px 0 10px}
+.lgd i{display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:4px;vertical-align:3px}
+.lgd i.c-h0{background:var(--jb-text-disabled)}.lgd i.c-hs{background:var(--jb-border-strong)}.lgd i.c-bal{background:var(--ink)}
+.sum{background:var(--bg);border-radius:12px;padding:10px 12px;font-size:16px;color:var(--text);margin-bottom:12px;line-height:1.5}
+/* 더 궁금한 것 */
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tabs button{background:var(--surface);border-radius:12px;padding:10px 10px 9px;font-size:14px;font-weight:700;color:var(--text);text-align:left;line-height:1.3;display:flex;flex-direction:column;align-items:flex-start}
+.tabs button .td{font-size:13px;font-weight:500;color:var(--sub);line-height:1.4;margin-top:5px;word-break:keep-all;flex:1}
+.tabs button .ta{font-style:normal;font-size:13px;font-weight:700;color:var(--link);margin-top:6px}
+.tabs button:active{background:var(--bg)}
+.tabs button b{display:block;font-size:15px;color:var(--ink);margin-top:2px}
+/* 전체 질문 */
+.srch{width:100%;border:0;background:var(--surface);border-radius:12px;padding:12px 14px;font:inherit;font-size:16px;color:var(--ink)}
+.grp{background:var(--surface);border-radius:16px;padding:4px 14px;margin-top:10px}
+.grp h3{font-size:14px;color:var(--sub);padding:10px 0 4px}
+.qi{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;padding:11px 0;border-top:1px solid var(--rule);font-size:15px;color:var(--text);text-decoration:none;min-height:44px}
+.grp h3+.qi{border-top:0}
+.qi i{font-style:normal;font-size:13px;color:var(--sub2);white-space:nowrap}.qi i.p0{color:var(--ink);font-weight:800}
+.qtog{display:block;width:100%;margin-top:10px;background:var(--surface);border-radius:12px;padding:12px;font-size:14px;font-weight:800;color:var(--ink);min-height:44px}
+.qhint{font-size:14px;color:var(--sub);margin:8px 6px 0;line-height:1.6}
+/* 답 */
+.ans{background:var(--surface);border-radius:20px;padding:18px 18px 16px;margin-top:10px}
+.ans h2{font-size:19px;line-height:1.35;letter-spacing:-.02em}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel button{background:var(--surface);border-radius:12px;padding:10px 12px;font-size:15px;font-weight:700;text-align:left;min-height:44px}
+/* 질문 페이지(/q/<id>/) 머리말 */
+.qlead{font-size:16px;color:var(--text);margin:6px 4px 10px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+<main class="pg">
+  <div class="hd"><img id="mas" alt="전반장" src="../../../assets/mascot-head.png" width="36" height="36"><b>주택연금 계산기<small>전반장 브리핑 · HF 표 2026.6.1 · 계산식 공개</small></b></div>
+  <div id="inp" class="inp">
+    <div class="inmsg" id="inMsg" hidden></div>
+    <h1 class="ih">압류되나</h1>
+    <p class="qlead">부부 모두 1년 넘게 비우면 지급이 멈춰요. 이사는 집을 바꿔 계속 받아요. 우리 집 조건을 넣으면 바로 그 답으로 가요.</p>
+    <p class="l">나이와 시세 2칸만 넣으면 바로 볼 수 있어요. 나머지는 모르면 그대로 두세요.</p>
+    <div class="box" id="frm"></div>
+    <div class="gobar"><button type="button" class="btn" id="go" disabled>결과 보기</button></div>
+    <button type="button" class="exl" id="exf">예시 값으로 채우기(68·73세 · 7억 · 재건축)</button>
+  </div>
+  <div id="main" hidden></div>
+</main>
+<div class="sheet asht" id="as" role="dialog" aria-modal="true" aria-labelledby="asq" hidden><div class="pane" id="ap"><div class="grab" id="agrab"><i></i></div><div class="sh"><span class="gid" id="ast"></span><button type="button" class="pill" data-close aria-label="답 창 닫기">닫기</button></div><div id="asb"></div></div></div>
+<div class="sheet" id="sh" role="dialog" aria-modal="true" aria-labelledby="sht" hidden><div class="pane"><div class="sh"><b id="sht"></b><button type="button" class="pill" id="shx" aria-label="창 닫기">닫기</button></div><div id="shb" style="padding:8px 0 12px"></div></div></div>
+</div>
+<script>window.JB_Q="F5";</script>
+<script src="../../engine.js"></script>
+<script src="../../model.js"></script>
+<script src="../../blocks.js"></script>
+<script src="../../app.js"></script>
+</body>
+</html>
