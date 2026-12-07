@@ -4,7 +4,7 @@
 var JB2 = (function () {
   "use strict";
   var J = JX, man = J.man, eok = J.eok, esc = J.esc;
-  var TMP = '<span class="tag tmp">추정 산식</span>';
+  var TMP = '<span class="tag tmp">추정</span>';
   function hold(v) {
     if (!v.missing.length) return "";
     return '<div class="hold"><b>판정 보류</b><span>' + v.missing.join("·") + " 넣으면 확정돼요.</span></div>";

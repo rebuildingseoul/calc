@@ -136,7 +136,7 @@
     ser.forEach(function (s) { g += '<polyline class="' + s.c + '" fill="none" stroke-width="' + (s.w || 2) + '" stroke-dasharray="' + s.d + '" points="' + s.v.map(function (val, n) { return X(n) + "," + Y(val); }).join(" ") + '"/>'; });
     if (MT === "bal" && v.cross && v.cross.n <= N) g += '<circle class="c-cross" cx="' + X(v.cross.n) + '" cy="' + Y(yrs[v.cross.n].B) + '" r="5"/><text class="c-crosst" x="' + (X(v.cross.n) - 6) + '" y="' + (Y(yrs[v.cross.n].B) - 9) + '" text-anchor="end">' + v.cross.age + "세 잔액>집값</text>";
     $("ch").setAttribute("viewBox", "0 0 " + W + " " + Hh); $("ch").innerHTML = g;
-    $("lgd").innerHTML = ser.map(function (s) { return '<span><i class="' + s.c + '"></i>' + s.n + "</span>"; }).join("") + '<span class="tag tmp">추정 산식 · 금리 ' + v.s.ir + "%</span>";
+    $("lgd").innerHTML = ser.map(function (s) { return '<span><i class="' + s.c + '"></i>' + s.n + "</span>"; }).join("") + '<span class="tag tmp">추정 · 금리 ' + v.s.ir + "%</span>";
     var last = yrs[N];
     $("sum").innerHTML = MT === "bal" ? (v.cross && v.cross.age <= v.s.hz ? (v.s.hg ? "집값이 해마다 " + v.s.hg + "% 오르면 <b>" : "집값이 안 오르면 <b>") + v.cross.age + "세쯤</b> 대출잔액이 집값을 넘어요. 넘은 부분은 자녀가 갚지 않아요(비소구)." : v.s.hz + "세까지 대출잔액이 집값을 넘지 않아요.")
       : MT === "paid" ? v.s.hz + "세까지 받는 연금 합계 <b>" + J.eok(last.paid) + "</b>(물가 빼고 단순 합)." : v.s.hz + "세 시점 남는 몫 <b>" + K.B.heir(v).big + "</b>.";

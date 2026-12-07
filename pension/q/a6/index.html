@@ -102,7 +102,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .tb td.no{color:var(--sub)}
 .src{font-size:13px;color:var(--sub2);margin-top:8px}
 .big{font-size:clamp(40px,12vw,52px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
-.big u{text-decoration:none;font-size:.42em;margin-left:3px}
+.big u{text-decoration:none;font-size:.42em;margin-left:3px;letter-spacing:normal}
 .big .hl{box-shadow:inset 0 -.22em 0 var(--jb-hilite);color:var(--jb-hilite-text)}   /* 다크에서는 띠가 없어지고 글씨가 금색(토큰 규칙) */
 .r1{font-size:16px;color:var(--text);margin-top:6px;line-height:1.5}
 .hold{display:flex;gap:10px;align-items:flex-start;background:var(--jb-warn-bg);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:14.5px;color:var(--text)}
@@ -115,6 +115,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 .sch img{width:40px;height:40px;border-radius:50%;background:var(--surface)}
 .sch small{display:block;font-size:13px;color:var(--on-ink-sub)}.sch b{font-size:17px}
 .cr{display:flex;justify-content:space-between;gap:10px;padding:10px 16px;border-top:1px solid var(--rule);font-size:14px}.cr span{color:var(--sub)}.cr b{font-size:17px}
+.scard .scn{padding-left:16px;padding-right:16px}   /* 한 장 안 조건 줄만 — '앞으로 N년' 박스의 .scn은 그대로 */
 .scn2{font-size:13.5px;line-height:1.5;color:var(--sub);padding:8px 16px 0;margin:0}
 .scf{font-size:13px;color:var(--sub2);padding:8px 16px 12px;line-height:1.5}
 .scb{display:flex;justify-content:space-between;align-items:center;background:var(--hilite);color:var(--ink-bg);font-weight:800;font-size:13px;padding:9px 16px}.scb em{font-style:normal}
@@ -182,7 +183,7 @@ h1{font-size:24px;letter-spacing:-.03em;margin:16px 6px 4px}
 .card{background:var(--surface);border-radius:18px;padding:13px 14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;min-height:142px;box-shadow:0 1px 2px rgba(27,34,56,.05)}
 .card .q{font-size:15px;font-weight:700;line-height:1.35;color:var(--text)}
 .card .v{font-size:25px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
-.card .v u{text-decoration:none;font-size:14px;margin-left:2px}
+.card .v u{text-decoration:none;font-size:14px;margin-left:2px;letter-spacing:normal}
 .card .v .hl{box-shadow:inset 0 -8px 0 var(--jb-hilite);color:var(--jb-hilite-text)}
 .card .s{font-size:13px;color:var(--sub);margin-top:6px;line-height:1.4}
 .card .tag{margin-left:0;margin-top:4px}
