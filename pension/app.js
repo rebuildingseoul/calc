@@ -49,7 +49,7 @@
     ["keep", "버티기 vs 가입", function (v) { return v.keep ? J.eok(v.keep.a.paid) + " 받음" : "—"; },
       function (v) { return v.keep ? v.s.cmp + "년 가입하면 받는 돈. 대신 집에 대출 " + J.eok(v.keep.a.B) + "이 붙어요" : ""; }],
     ["trust", "신탁 vs 저당권", function () { return "배우자 승계"; },
-      function () { return "어느 쪽이든 배우자가 금액 그대로 이어받아요. 차이는 동의 절차·세 놓기"; }],
+      function () { return "배우자가 이어받으면 금액은 그대로예요. 신탁방식은 자녀 동의가 필요 없고, 저당권방식은 필요해요"; }],
     ["life", "가입 뒤 생활", function () { return "거주·이사"; },
       function () { return "부부 모두 1년 넘게 비우면 지급 정지. 이사는 집을 바꿔 계속 받아요"; }]];
   var ready = function () { return J.S.young > 0 && J.S.price > 0; };

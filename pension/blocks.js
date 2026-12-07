@@ -77,8 +77,8 @@ var JB2 = (function () {
       return { title: "버티기 vs 가입" + TMP, big: eok(a.paid) + "<u> 받음</u>", why: v.s.cmp + "년 동안 가입하면 받는 돈. 대신 집에 대출 " + eok(a.B) + "이 붙어요",
         body: '<div class="fl" style="border:0;padding:4px 0 8px">' + J.chips("cmp", [["10", "10년"], ["20", "20년"]]) + '</div><table class="tb"><tr><th>' + v.s.cmp + "년 뒤</th><th>가입</th><th>버티기</th></tr><tr><td>그동안 받은 돈</td><td class=\"n\">" + eok(a.paid) + '</td><td class="n">0</td></tr><tr><td>집에서 남는 몫</td><td class="n">' + eok(a.left) + '</td><td class="n">' + eok(k.hold) + "</td></tr></table><p class=\"src\">어느 쪽이 낫다는 판정이 아니에요. 생활비가 필요한지, 집을 남기고 싶은지에 따라 달라요.</p>", post: "p3" };
     },
-    trust: function () { return { title: "저당권 vs 신탁", big: "배우자는 그대로", why: "어느 방식이든 금액은 100% 이어져요. 차이는 동의 절차와 세 놓기", body: J.INFO.trust, post: "p2" }; },
-    life: function () { return { title: "가입 뒤 생활", big: "1년 이상 비우면 정지", why: "부부 모두 1년 넘게 안 살면 지급이 멈춰요(예외 있음)", body: J.INFO.life, post: "p2" }; }
+    trust: function () { return { title: "저당권 vs 신탁", big: "배우자는 그대로", why: "이어받으면 금액은 그대로예요. 신탁은 자녀 동의가 필요 없고, 저당권은 필요해요", body: J.INFO.trust, post: "p2" }; },
+    life: function () { return { title: "가입 뒤 생활", big: "1년 이상 비우면 정지", why: "부부 모두 1년 넘게 안 살면 지급이 정지되고 갚아야 할 수 있어요(입원 등 예외)", body: J.INFO.life, post: "p2" }; }
   };
   function addM(years) { var t = J.REF.y * 12 + (J.REF.m - 1) + Math.round(years * 12); return { y: Math.floor(t / 12), m: t % 12 + 1 }; }
   // 질문 하나 → 블록 id
