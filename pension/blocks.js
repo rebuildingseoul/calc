@@ -64,7 +64,7 @@ var JB2 = (function () {
       var q = v.quit;
       return { title: "해지하면" + TMP, big: eok(q.B) + "<u> 상환</u>", why: v.s.quit + "년 뒤 해지하면 대출잔액 전부를 갚아야 집이 온전히 돌아와요",
         body: '<div class="fl" style="border:0;padding:4px 0 8px">' + J.chips("quit", [["3", "3년 뒤"], ["5", "5년 뒤"], ["10", "10년 뒤"]]) + '</div><table class="tb"><tr><td>그때 집값(' + v.s.hg + '% 가정)</td><td class="n">' + eok(q.H) + "</td></tr><tr><td>갚을 돈</td><td class=\"n\">" + eok(q.B) + "</td></tr><tr><td>그동안 받은 연금</td><td class=\"n\">" + eok(q.paid) +
-          "</td></tr><tr><td>초기보증료 환급</td><td>5년 안 해지면 일부 환급 — 비율 확인 중</td></tr><tr><td>재가입</td><td>같은 집은 3년 동안 다시 못 들어요</td></tr></table>", post: "p2" };
+          "</td></tr><tr><td>초기보증료 환급</td><td>5년 안 해지면 쓴 기간만큼 빼고 환급(2026.3 이후 신청자 · 그 전 가입자는 3년)</td></tr><tr><td>재가입</td><td>같은 집은 3년 동안 다시 들기 어려워요(집값이 많이 안 올랐으면 예외)</td></tr></table>", post: "p2" };
     },
     lump: function (v) {
       if (!v.lump || !v.lump.max) return { title: "목돈", big: "—", why: "", body: "", post: "p2" };
