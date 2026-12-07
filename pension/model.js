@@ -17,6 +17,7 @@ var JX = (function () {
   var SITE = "https://rebuildingseoul.github.io/calc/pension/";
   var POSTS = {
     p1: { t: "주택연금 ① 가입 조건·수령액 2026", u: "https://m.blog.naver.com/rebuildingseoul/224483865890", d: "공개" },
+    /* ②편 자리: 공개 확인 뒤 u를 "https://m.blog.naver.com/rebuildingseoul/224507690069", d를 "공개"로 채움(1204-PX_3) */
     p2: { t: "주택연금 ② 받는 방식·주의점", u: BLOG, d: "12/8 공개 예정" },
     p3: { t: "주택연금 ③ 재건축 아파트와 주택연금", u: BLOG, d: "12/15 공개 예정" },
     s9: { t: "쇼츠 · 75세까지 기다리면 더 받을까?", u: "https://youtube.com/shorts/6YXTU51s_K0", d: "89초" }
